@@ -1,0 +1,20 @@
+[package]
+name = "reckoning"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Reckoning, the calendar of FellowshipOS Desktop"
+
+[dependencies]
+chrono.workspace = true
+fellowship-focus = { git = "https://github.com/FellowShipOS/fellowship-libs", tag = "v0.9.1" }
+fellowship-theme = { git = "https://github.com/FellowShipOS/fellowship-libs", tag = "v0.9.1" }
+iced = { version = "0.14", features = ["advanced", "svg", "tokio"] }
+reckoning-common.workspace = true
+rfd = { version = "0.16", default-features = false, features = ["xdg-portal", "tokio"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true

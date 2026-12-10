@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Reckoning
+GenericName=Calendar
+Comment=Your calendars, events and reminders
+Keywords=calendar;events;appointments;reminders;schedule;ics;
+Exec=reckoning %f
+Icon=org.fellowship.Reckoning
+Categories=Office;Calendar;
+MimeType=text/calendar;
+StartupNotify=true

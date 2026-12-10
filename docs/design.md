@@ -1,6 +1,13 @@
 # Design
 
-`reckoning-core` has no window and no Fellowship dependencies.
+| Part | What it is |
+| --- | --- |
+| `reckoning-core` | The calendar itself. No window, no Fellowship dependencies |
+| `reckoning-service` | `reckoningd`: the only program that writes the calendars, and shows reminders. One for each person signed in |
+| `reckoning-common` | What the service and the window say to each other (JSON, over `org.fellowship.Reckoning1` on the session bus) |
+| `reckoning` | The window, in iced, with the desktop's theme from fellowship-libs |
+
+## The core
 
 | Module | Job |
 | --- | --- |
@@ -32,8 +39,21 @@
   its rule names days ("the first Monday"): which day it becomes isn't ours to
   guess.
 
+- **An edit names the reading of the file it was made from.** If the file has
+  changed since, the service refuses it rather than guess.
+- **A reminder missed while asleep or off shows once, within a day.** More than
+  four at once are told in one.
+- **The service looks at the files every ten seconds,** so a change made by
+  another program appears, and a reminder is on time after waking.
+
 ## Known limits
 
+- The window's words, and its names for days and months, are English only.
+- A calendar can't be deleted from the window, nor can a repeat be given an
+  end date or a rule beyond every day, week, month or year. One that already
+  has such a rule keeps it.
+- Drop-down lists can't be reached with Tab (iced 0.14).
+- A reminder already due when its event is added isn't shown.
 - Files must be UTF-8.
 - Tasks and journals are left in files already here, but not imported.
 - An import skips any event whose id is already in that calendar, even if it

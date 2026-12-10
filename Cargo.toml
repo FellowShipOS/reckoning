@@ -6,6 +6,18 @@ members = ["crates/*"]
 version = "0.0.0"
 edition = "2024"
 
+[workspace.dependencies]
+reckoning-common = { path = "crates/reckoning-common" }
+reckoning-core = { path = "crates/reckoning-core" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+chrono-tz = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "signal", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+
 # Tests compare thousands of dates and files; keep the libraries optimized.
 [profile.dev.package."*"]
 opt-level = 2

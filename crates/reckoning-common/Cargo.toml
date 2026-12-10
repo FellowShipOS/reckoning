@@ -1,0 +1,11 @@
+[package]
+name = "reckoning-common"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "What Reckoning's service and its window say to each other."
+
+[dependencies]
+chrono.workspace = true
+chrono-tz.workspace = true
+serde.workspace = true

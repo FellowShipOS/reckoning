@@ -36,6 +36,14 @@ const STEPS: usize = 200_000;
 /// `here`, earliest first.
 pub fn between(doc: &Document, from: NaiveDate, to: NaiveDate, here: Tz) -> (Vec<Occurrence>, Vec<Unread>) {
     let (all, mut unread) = events(doc);
+    let (found, odd) = among(&all, from, to, here);
+    unread.extend(odd);
+    (found, unread)
+}
+
+/// [`between`], for a file's events already read.
+pub fn among(all: &[Event], from: NaiveDate, to: NaiveDate, here: Tz) -> (Vec<Occurrence>, Vec<Unread>) {
+    let mut unread = Vec::new();
     let (from, to) = (from.and_time(NaiveTime::MIN), to.and_time(NaiveTime::MIN));
     let mut found = Vec::new();
     let mut add = |event: &Event, key: Option<Stamp>, start: Stamp, end: Stamp| {
@@ -58,7 +66,7 @@ pub fn between(doc: &Document, from: NaiveDate, to: NaiveDate, here: Tz) -> (Vec
             });
         }
     };
-    for event in &all {
+    for event in all {
         if let Some(key) = &event.replaces {
             add(event, Some(key.clone()), event.start.clone(), event.end.clone());
             continue;

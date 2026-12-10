@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.fellowship.Reckoning1
+Exec=/usr/bin/reckoningd
+SystemdService=reckoning.service

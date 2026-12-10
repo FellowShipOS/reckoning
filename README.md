@@ -2,17 +2,23 @@
 
 The calendar of FellowshipOS Desktop, named for the Shire Reckoning.
 
-**Early days:** the core is built and tested. There is no window yet.
+Month, week and day views, repeating events, reminders, and calendar files in
+and out. **Not released yet:** it isn't packaged, and doesn't sync.
 
-Each calendar is a folder and each event an ordinary `.ics` file, so other
-programs can read them. Anything in a file that Reckoning doesn't understand
-is written back exactly as it was found.
+Each calendar is a folder and each event an ordinary `.ics` file, under
+`~/.local/share/reckoning/calendars`, so other programs can read them.
+Anything in a file that Reckoning doesn't understand is kept as it was found.
 
-## Building
+## Running it from here
 
 ```sh
-cargo test
+cargo build
+target/debug/reckoningd &
+target/debug/reckoning
 ```
 
-Needed: Rust (stable). See [docs/design.md](docs/design.md) for how it works
-and [AGENTS.md](AGENTS.md) for working on it.
+`reckoningd` keeps the calendars and shows reminders; the window needs it
+running. Needed to build: Rust (stable).
+
+See [docs/design.md](docs/design.md) for how it works and
+[AGENTS.md](AGENTS.md) for working on it.

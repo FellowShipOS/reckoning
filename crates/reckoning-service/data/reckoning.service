@@ -1,0 +1,13 @@
+[Unit]
+Description=Reckoning calendars and reminders
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.fellowship.Reckoning1
+ExecStart=/usr/bin/reckoningd
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
