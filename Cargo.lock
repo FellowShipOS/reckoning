@@ -2854,7 +2854,7 @@ dependencies = [
 
 [[package]]
 name = "reckoning"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "fellowship-focus",
@@ -2872,7 +2872,7 @@ dependencies = [
 
 [[package]]
 name = "reckoning-common"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -2881,7 +2881,7 @@ dependencies = [
 
 [[package]]
 name = "reckoning-core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "calcard",
  "chrono",
@@ -2894,7 +2894,7 @@ dependencies = [
 
 [[package]]
 name = "reckoning-service"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "chrono-tz",

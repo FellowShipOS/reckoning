@@ -3,7 +3,8 @@
 The calendar of FellowshipOS Desktop, named for the Shire Reckoning.
 
 Month, week and day views, repeating events, reminders, and calendar files in
-and out. **Not released yet:** it isn't packaged, and doesn't sync.
+and out. It doesn't sync with
+other calendars yet. FellowshipOS Desktop packages it from a tag.
 
 Each calendar is a folder and each event an ordinary `.ics` file, under
 `~/.local/share/reckoning/calendars`, so other programs can read them.
