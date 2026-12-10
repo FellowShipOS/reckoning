@@ -1,0 +1,19 @@
+[package]
+name = "reckoning-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+description = "Reckoning's calendar: files, repeats, time zones and edits. No window, no Fellowship dependencies."
+
+[dependencies]
+# Time zones only: names other programs use, VTIMEZONE in and out. Its own
+# repeat expansion is wrong in places (docs/design.md), so it is not used.
+calcard = { version = "0.3.14", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+rrule = "0.14"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "v5"] }
+
+[dev-dependencies]
+tempfile = "3"
